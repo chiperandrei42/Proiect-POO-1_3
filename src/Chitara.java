@@ -62,7 +62,6 @@ class Chitara extends InstrumentMuzical implements Instrument{
     public void setCuloare(String culoare) {
         this.culoare = culoare;
     }
-
        @Override
     public void canta(){
            System.out.println("Chitara " + getNume() + " canta la " + numarCorzi + " corzi.");
