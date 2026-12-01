@@ -1,17 +1,18 @@
+
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
 
         InstrumentMuzical i1 = new InstrumentMuzical();
         InstrumentMuzical i2 = new InstrumentMuzical("Instrument Acustic", 1200.0, "Yamaha", 2.5, true);
         InstrumentMuzical i3 = new InstrumentMuzical(i2);
+
         i3.setNume("Instrument Clasic");
 
         System.out.println(i1);
         System.out.println(i2);
-        System.out.println(i3);
-
-        System.out.println();
-
+        System.out.print(i3);
 
         Saxofon s1 = new Saxofon();
         Saxofon s2 = new Saxofon("YAS-280", 4500.0, "Yamaha", 3.2, false, "Alto", "Alama", 23, true, "Auriu");
@@ -26,7 +27,6 @@ public class Main {
 
         System.out.println();
 
-
         Contrabas c1 = new Contrabas();
         Contrabas c2 = new Contrabas("Master", 3800.0, "Hora", 11.0, true, 4, "Molid", true, 1.85, "3/4");
         Contrabas c3 = new Contrabas(c2);
@@ -37,5 +37,68 @@ public class Main {
         System.out.println(c3);
         c2.canta();
         c2.acordeaza();
+
+
+        ArrayList<Object> instrumente = new ArrayList<>();
+
+        instrumente.add(new InstrumentMuzical());
+        instrumente.add(new InstrumentMuzical("Pian", 5000.0, "Yamaha", 20.0, true));
+        instrumente.add(new InstrumentMuzical("Chitara", 1500.0, "Fender", 3.0, true));
+        instrumente.add(new InstrumentMuzical("Flaut", 900.0, "Pearl", 1.0, true));
+        instrumente.add(new InstrumentMuzical("Trompeta", 2200.0, "Bach", 2.0, true));
+        instrumente.add(new InstrumentMuzical("Vioara", 1800.0, "Stentor", 1.0, true));
+        instrumente.add(new InstrumentMuzical("Tobe", 4200.0, "Pearl", 15.0, false));
+        instrumente.add(new InstrumentMuzical("Chitara bass", 2500.0, "Ibanez", 4.0, true));
+        instrumente.add(new InstrumentMuzical("Orga", 3000.0, "Casio", 5.0, false));
+        instrumente.add(new InstrumentMuzical("Clarinet", 1700.0, "Yamaha", 1.0, true));
+
+
+        ArrayList<Object> saxofon = new ArrayList<>();
+
+        saxofon.add(new Saxofon());
+        saxofon.add(new Saxofon("YAS-280", 4500.0, "Yamaha", 3.2, false, "Alto", "Alama", 23, true, "Auriu"));
+        saxofon.add(new Saxofon("YAS-480", 6000.0, "Yamaha", 3.5, false, "Alto", "Alama", 23, true, "Auriu"));
+        saxofon.add(new Saxofon("YTS-280", 5500.0, "Yamaha", 3.8, false, "Tenor", "Alama", 23, true, "Auriu"));
+        saxofon.add(new Saxofon("YTS-480", 7000.0, "Yamaha", 4.0, false, "Tenor", "Alama", 23, true, "Auriu"));
+        saxofon.add(new Saxofon("JAS-500", 3500.0, "Jupiter", 3.2, false, "Alto", "Alama", 23, true, "Auriu"));
+        saxofon.add(new Saxofon("SAS-100", 4000.0, "Selmer", 3.4, false, "Soprano", "Alama", 22, true, "Argintiu"));
+        saxofon.add(new Saxofon("AS-710", 3200.0, "Antigua", 3.3, false, "Alto", "Alama", 23, true, "Auriu"));
+        saxofon.add(new Saxofon("TS-200", 4800.0, "Conn", 3.9, false, "Tenor", "Alama", 23, true, "Auriu"));
+        saxofon.add(new Saxofon("A-500", 5200.0, "Yanagisawa", 3.5, false, "Alto", "Alama", 23, true, "Auriu"));
+
+
+        ArrayList<Object> contrabas = new ArrayList<>();
+
+        contrabas.add(new Contrabas());
+        contrabas.add(new Contrabas("Master", 3800.0, "Hora", 11.0, true, 4, "Molid", true, 1.85, "3/4"));
+        contrabas.add(new Contrabas("Classic", 4200.0, "Hora", 12.0, true, 4, "Arțar", true, 1.90, "4/4"));
+        contrabas.add(new Contrabas("Student", 2500.0, "Stentor", 10.0, true, 4, "Molid", true, 1.75, "1/2"));
+        contrabas.add(new Contrabas("Academy", 5000.0, "Yamaha", 11.0, true, 4, "Arțar", true, 1.85, "3/4"));
+        contrabas.add(new Contrabas("Bass 100", 3200.0, "Cremona", 10.0, true, 4, "Molid", true, 1.80, "3/4"));
+        contrabas.add(new Contrabas("Orchestra", 6500.0, "Stentor", 12.0, true, 5, "Arțar", true, 1.90, "4/4"));
+        contrabas.add(new Contrabas("Classic Pro", 5500.0, "Hora", 11.0, true, 4, "Molid", false, 1.85, "3/4"));
+        contrabas.add(new Contrabas("Concert", 7000.0, "Yamaha", 12.0, true, 4, "Arțar", true, 1.90, "4/4"));
+        contrabas.add(new Contrabas("Junior", 2000.0, "Stentor", 9.0, true, 4, "Molid", true, 1.60, "1/4"));
+
+
+        System.out.println("\n=== Instrumente muzicale (" + instrumente.size() + " elemente) ===");
+
+        for (int i = 0; i < instrumente.size(); i++) {
+            System.out.println((i + 1) + ". " + instrumente.get(i));
+        }
+
+
+        System.out.println("\n=== Saxofoane (" + saxofon.size() + " elemente) ===");
+
+        for (int i = 0; i < saxofon.size(); i++) {
+            System.out.println((i + 1) + ". " + saxofon.get(i));
+        }
+
+
+        System.out.println("\n=== Contrabasuri (" + contrabas.size() + " elemente) ===");
+
+        for (int i = 0; i < contrabas.size(); i++) {
+            System.out.println((i + 1) + ". " + contrabas.get(i));
+        }
     }
 }
