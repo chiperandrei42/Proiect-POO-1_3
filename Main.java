@@ -38,19 +38,19 @@ public class Main {
         c2.canta();
         c2.acordeaza();
 
-
         ArrayList<Object> instrumente = new ArrayList<>();
 
         instrumente.add(new InstrumentMuzical());
-        instrumente.add(new InstrumentMuzical("Pian", 5000.0, "Yamaha", 20.0, true));
-        instrumente.add(new InstrumentMuzical("Chitara", 1500.0, "Fender", 3.0, true));
-        instrumente.add(new InstrumentMuzical("Flaut", 900.0, "Pearl", 1.0, true));
-        instrumente.add(new InstrumentMuzical("Trompeta", 2200.0, "Bach", 2.0, true));
-        instrumente.add(new InstrumentMuzical("Vioara", 1800.0, "Stentor", 1.0, true));
-        instrumente.add(new InstrumentMuzical("Tobe", 4200.0, "Pearl", 15.0, false));
-        instrumente.add(new InstrumentMuzical("Chitara bass", 2500.0, "Ibanez", 4.0, true));
-        instrumente.add(new InstrumentMuzical("Orga", 3000.0, "Casio", 5.0, false));
-        instrumente.add(new InstrumentMuzical("Clarinet", 1700.0, "Yamaha", 1.0, true));
+        instrumente.add(new InstrumentMuzical("Saxofon Alto", 4500.0, "Yamaha", 3.2, false));
+        instrumente.add(new InstrumentMuzical("Saxofon Tenor", 5500.0, "Selmer", 3.8, false));
+        instrumente.add(new InstrumentMuzical("Saxofon Soprano", 4000.0, "Jupiter", 3.0, false));
+        instrumente.add(new InstrumentMuzical("Saxofon Bariton", 7500.0, "Yamaha", 6.5, false));
+        instrumente.add(new InstrumentMuzical("Contrabas Master", 3800.0, "Hora", 11.0, true));
+        instrumente.add(new InstrumentMuzical("Contrabas Classic", 4200.0, "Hora", 12.0, true));
+        instrumente.add(new InstrumentMuzical("Contrabas Student", 2500.0, "Stentor", 10.0, true));
+        instrumente.add(new InstrumentMuzical("Contrabas Concert", 7000.0, "Yamaha", 12.0, true));
+        instrumente.add(new InstrumentMuzical("Contrabas Junior", 2000.0, "Stentor", 9.0, true));
+
 
 
         ArrayList<Object> saxofon = new ArrayList<>();
