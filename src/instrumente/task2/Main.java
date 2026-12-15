@@ -1,7 +1,7 @@
 package instrumente.task2;
 
+import javax.swing.SwingUtilities;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -77,24 +77,8 @@ public class Main {
             System.out.println((i + 1) + ". " + seturiTobe.get(i));
         }
 
-        // Punctul 4: Filtrare după două condiții introduse de utilizator
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("\n=== Filtrare viori ===");
-        System.out.print("Introduceți prețul maxim (lei): ");
-        double pretMaxVioara = Double.parseDouble(scanner.nextLine().trim());
-        System.out.print("Introduceți mărimea dorită (ex: 4/4, 3/4, 1/2): ");
-        String marimeVioara = scanner.nextLine().trim();
-        afiseazaVioriFiltrate(viori, pretMaxVioara, marimeVioara);
-
-        System.out.println("\n=== Filtrare tobe ===");
-        System.out.print("Introduceți prețul maxim (lei): ");
-        double pretMaxTobe = Double.parseDouble(scanner.nextLine().trim());
-        System.out.print("Introduceți tipul dorit (ex: Acustice, Electronice): ");
-        String tipTobe = scanner.nextLine().trim();
-        afiseazaTobeFiltrate(seturiTobe, pretMaxTobe, tipTobe);
-
-        scanner.close();
+        // Punctul 5: Interfață grafică pentru preluarea condițiilor și afișarea instanțelor
+        SwingUtilities.invokeLater(() -> new FereastraInstrumente(viori, seturiTobe).setVisible(true));
     }
 
     public static void afiseazaVioriFiltrate(ArrayList<Object> viori, double pretMaxim, String marimeCautata) {
