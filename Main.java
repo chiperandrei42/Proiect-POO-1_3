@@ -1,42 +1,61 @@
-
 import java.util.ArrayList;
+import javax.swing.SwingUtilities;
 
 public class Main {
+
+    public static String filtrareDupaPret(ArrayList<Object> instrumente, double pretMinim) {
+
+        String rezultat = "";
+
+        for (int i = 0; i < instrumente.size(); i++) {
+
+            Object obiect = instrumente.get(i);
+
+            if (obiect instanceof InstrumentMuzical) {
+
+                InstrumentMuzical instrument = (InstrumentMuzical) obiect;
+
+                if (instrument.getPret() >= pretMinim) {
+                    rezultat += instrument.toString() + "\n\n";
+                }
+            }
+        }
+
+        if (rezultat.equals("")) {
+            rezultat = "Nu exista instrumente la acest pret.";
+        }
+
+        return rezultat;
+    }
+
+
+    public static String filtrareDupaBrand(ArrayList<Object> instrumente, String brand) {
+
+        String rezultat = "";
+
+        for (int i = 0; i < instrumente.size(); i++) {
+
+            Object obiect = instrumente.get(i);
+
+            if (obiect instanceof InstrumentMuzical) {
+
+                InstrumentMuzical instrument = (InstrumentMuzical) obiect;
+
+                if (instrument.getBrand().equalsIgnoreCase(brand)) {
+                    rezultat += instrument.toString() + "\n\n";
+                }
+            }
+        }
+
+        if (rezultat.equals("")) {
+            rezultat = "Nu exista instrumente cu acest brand.";
+        }
+
+        return rezultat;
+    }
+
+
     public static void main(String[] args) {
-
-        InstrumentMuzical i1 = new InstrumentMuzical();
-        InstrumentMuzical i2 = new InstrumentMuzical("Instrument Acustic", 1200.0, "Yamaha", 2.5, true);
-        InstrumentMuzical i3 = new InstrumentMuzical(i2);
-
-        i3.setNume("Instrument Clasic");
-
-        System.out.println(i1);
-        System.out.println(i2);
-        System.out.print(i3);
-
-        Saxofon s1 = new Saxofon();
-        Saxofon s2 = new Saxofon("YAS-280", 4500.0, "Yamaha", 3.2, false, "Alto", "Alama", 23, true, "Auriu");
-        Saxofon s3 = new Saxofon(s2);
-        s3.setTip("Tenor");
-
-        System.out.println(s1);
-        System.out.println(s2);
-        System.out.println(s3);
-        s2.canta();
-        s2.acordeaza();
-
-        System.out.println();
-
-        Contrabas c1 = new Contrabas();
-        Contrabas c2 = new Contrabas("Master", 3800.0, "Hora", 11.0, true, 4, "Molid", true, 1.85, "3/4");
-        Contrabas c3 = new Contrabas(c2);
-        c3.setNumarCorzi(5);
-
-        System.out.println(c1);
-        System.out.println(c2);
-        System.out.println(c3);
-        c2.canta();
-        c2.acordeaza();
 
         ArrayList<Object> instrumente = new ArrayList<>();
 
@@ -50,7 +69,6 @@ public class Main {
         instrumente.add(new InstrumentMuzical("Contrabas Student", 2500.0, "Stentor", 10.0, true));
         instrumente.add(new InstrumentMuzical("Contrabas Concert", 7000.0, "Yamaha", 12.0, true));
         instrumente.add(new InstrumentMuzical("Contrabas Junior", 2000.0, "Stentor", 9.0, true));
-
 
 
         ArrayList<Object> saxofon = new ArrayList<>();
@@ -81,24 +99,27 @@ public class Main {
         contrabas.add(new Contrabas("Junior", 2000.0, "Stentor", 9.0, true, 4, "Molid", true, 1.60, "1/4"));
 
 
-        System.out.println("\n=== Instrumente muzicale (" + instrumente.size() + " elemente) ===");
+        System.out.println("\n=== Instrumente muzicale ===");
 
         for (int i = 0; i < instrumente.size(); i++) {
-            System.out.println((i + 1) + ". " + instrumente.get(i));
+            System.out.println(instrumente.get(i));
         }
 
-
-        System.out.println("\n=== Saxofoane (" + saxofon.size() + " elemente) ===");
+        System.out.println("\n=== Saxofoane ===");
 
         for (int i = 0; i < saxofon.size(); i++) {
-            System.out.println((i + 1) + ". " + saxofon.get(i));
+            System.out.println(saxofon.get(i));
         }
 
-
-        System.out.println("\n=== Contrabasuri (" + contrabas.size() + " elemente) ===");
+        System.out.println("\n=== Contrabasuri ===");
 
         for (int i = 0; i < contrabas.size(); i++) {
-            System.out.println((i + 1) + ". " + contrabas.get(i));
+            System.out.println(contrabas.get(i));
         }
+
+
+        SwingUtilities.invokeLater(() -> {
+            new InterfataGrafica(instrumente);
+        });
     }
 }
